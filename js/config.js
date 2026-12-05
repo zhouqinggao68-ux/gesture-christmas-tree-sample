@@ -60,6 +60,14 @@ export const CONFIG = {
         ],
     },
 
+    music: {
+        // 背景音乐：Kevin MacLeod《Jingle Bells》，CC-BY 3.0（incompetech.com），署名见 README。
+        // 换音乐：把 mp3 放进 assets/，改这里的 src；音量 0~1。
+        enabled: true,
+        src: './assets/music.mp3',
+        volume: 0.5,
+    },
+
     gestures: {
         fistExtensionRatio: 1.5,   // 低于此值判定为握拳
         openExtensionRatio: 1.7,   // 高于此值判定为张开

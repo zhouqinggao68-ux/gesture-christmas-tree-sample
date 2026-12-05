@@ -4,6 +4,8 @@
 
 换成客户照片：把照片放进 `images/`，改 `images/manifest.json` 里的文件名即可；改标题改 `index.html` 里的 `h1`。
 
+背景音乐：`assets/music.mp3` 是 Kevin MacLeod 的《Jingle Bells》（CC-BY 3.0，incompetech.com），点「开始」后自动循环播放，右上角按钮或按 `M` 开关；换音乐把 mp3 放进 `assets/`、改 `js/config.js` 里 `music.src`。
+
 ---
 
 <div align="center">

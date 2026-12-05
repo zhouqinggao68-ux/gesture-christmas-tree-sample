@@ -4,6 +4,7 @@
 import { STATE } from './config.js';
 import { handleImageUpload } from './photos.js';
 import { saveImage } from './capture.js';
+import { toggleMusic } from './music.js';
 import { isDemoMode } from './demo.js';
 
 const SEEN_KEY = 'grand-luxury-tree:onboarded';
@@ -105,6 +106,10 @@ function onKeyDown(e) {
         case 's':
             STATE.mode = 'SCATTER';
             STATE.focusTarget = null;
+            break;
+        case 'm':
+            // 背景音乐开关
+            toggleMusic();
             break;
     }
 }

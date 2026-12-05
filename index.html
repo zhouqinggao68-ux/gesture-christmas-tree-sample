@@ -58,11 +58,12 @@
             </div>
             <div class="btn-group">
                 <button class="upload-btn" id="save-btn" type="button">Save Image</button>
+                <button class="upload-btn" id="music-btn" type="button">音乐：关</button>
                 <button class="upload-btn" id="help-btn" type="button">Controls</button>
             </div>
             <p class="hint-text">
                 拖拽旋转 · 滚轮缩放<br>
-                H 隐藏界面 · T 聚成树 · S 散开 · D 调试
+                H 隐藏界面 · T 聚成树 · S 散开 · D 调试 · M 音乐
             </p>
         </div>
     </div>
@@ -100,6 +101,9 @@
         <div id="debug-info">—</div>
         <div id="status-info">Initializing…</div>
     </div>
+
+    <!-- 背景音乐：无 controls，播放由 js/music.js 控制（点「开始」后起播，循环） -->
+    <audio id="bg-music" preload="auto"></audio>
 
     <script type="module" src="js/main.js"></script>
 </body>
