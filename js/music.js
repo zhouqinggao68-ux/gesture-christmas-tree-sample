@@ -14,32 +14,52 @@ import { CONFIG } from './config.js';
 
 let audio = null;
 let btn = null;
+let dbg = null;
 let playing = false;
 /** 用户亲手关过音乐后，不再自动起播，只等他再按按钮或 M 键 */
 let userPaused = false;
+
+/** 临时诊断：把音乐状态写到页面右下角（修好后删除） */
+function log(msg) {
+    if (!dbg) return;
+    const t = (performance.now() / 1000).toFixed(1);
+    const state = audio
+        ? `flag=${playing} paused=${audio.paused} t=${audio.currentTime.toFixed(1)} rs=${audio.readyState} ns=${audio.networkState} buf=${audio.buffered.length ? audio.buffered.end(audio.buffered.length - 1).toFixed(1) : 0} err=${audio.error ? audio.error.code : '-'}`
+        : 'no-audio';
+    const lines = (dbg.textContent || '').split('\n');
+    lines.push(`[${t}s] ${msg} | ${state}`);
+    dbg.textContent = lines.slice(-6).join('\n');
+}
 
 export function initMusic() {
     if (!CONFIG.music?.enabled) return;
     audio = document.getElementById('bg-music');
     btn = document.getElementById('music-btn');
+    dbg = document.getElementById('music-debug');
     if (!audio) return;
 
     audio.src = CONFIG.music.src;
     audio.volume = CONFIG.music.volume ?? 0.5;
     audio.loop = true;
+    log('init ok, src=' + CONFIG.music.src);
+    for (const ev of ['playing', 'pause', 'waiting', 'stalled', 'error', 'suspend']) {
+        audio.addEventListener(ev, () => log('event:' + ev));
+    }
 
     // 第一次用户手势就起播；被浏览器拦了就下次手势再试，不报错、不挡画面。
     // 监听不设 once：playing / userPaused 两个守卫本身就能挡住重复起播，
     // 这样点音乐按钮、按 M 键时跳过的那一次手势也不会把监听消耗掉。
     const tryStart = (e) => {
-        if (playing || userPaused) return;
-        if (e?.target?.closest?.('#music-btn')) return;
-        if (e?.key && e.key.toLowerCase() === 'm') return;
+        if (playing || userPaused) { log('tryStart skip: playing/userPaused'); return; }
+        if (e?.target?.closest?.('#music-btn')) { log('tryStart skip: on music-btn'); return; }
+        if (e?.key && e.key.toLowerCase() === 'm') { log('tryStart skip: M key'); return; }
+        log('tryStart play() called');
         audio.play().then(() => {
             playing = true;
             updateBtn();
-        }).catch(() => {
-            // 浏览器拦了自动播放：等下一次用户手势再试
+            log('tryStart play() resolved');
+        }).catch((err) => {
+            log('tryStart play() REJECTED: ' + (err?.name || '?') + ' ' + (err?.message || ''));
         });
     };
     document.addEventListener('pointerdown', tryStart);
@@ -56,12 +76,16 @@ export function toggleMusic() {
         playing = false;
         userPaused = true;
         updateBtn();
+        log('toggle: paused by user');
     } else {
         userPaused = false;
+        log('toggle: resume play() called');
         audio.play().then(() => {
             playing = true;
             updateBtn();
-        }).catch(() => {
+            log('toggle: resume play() resolved');
+        }).catch((err) => {
+            log('toggle: resume play() REJECTED: ' + (err?.name || '?') + ' ' + (err?.message || ''));
             updateBtn();
         });
     }
