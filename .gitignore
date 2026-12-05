@@ -1,0 +1,25 @@
+# Python venv (leftover, not used by this project)
+venv/
+__pycache__/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node
+node_modules/
+
+# Personal photos — keep the folder, ignore its contents
+# （样品仓库已放行占位照片，见下行；给客户做定制时仍建议把客户照片排除在提交之外）
+images/*.jpg
+images/*.png
+images/*.jpeg
+images/*.webp
+images/*.gif
+!images/photo-01.jpg
+!images/photo-02.jpg
+!images/photo-03.jpg
+!images/.gitkeep
+!images/manifest.example.json
